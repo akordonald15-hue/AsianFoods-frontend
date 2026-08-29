@@ -1,0 +1,16 @@
+{
+  "name": "Asian Foods",
+  "short_name": "Asian Foods",
+  "description": "Bold Asian cravings, delivered.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff8ef",
+  "theme_color": "#bd321f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
