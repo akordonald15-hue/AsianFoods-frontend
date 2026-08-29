@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PostgreSQL Tables</title><style>body{margin:0;background:#101713;color:#dbe9df;font:15px/1.55 Consolas,monospace}header{padding:22px 34px;background:#173d2d;color:white}h1{margin:0;font:700 25px Arial}p{margin:5px 0 0;color:#bdcfbf}pre{white-space:pre-wrap;word-break:break-word;padding:30px 34px;margin:0}.ok{color:#e2aa42}</style></head><body><header><h1>PostgreSQL Tables</h1><p>Genuine local PostgreSQL 18 query output · restaurant_evidence · port 55432</p></header><pre><span class="ok">restaurant_evidence=#</span> SELECT schemaname, tablename FROM pg_tables WHERE schemaname=&#x27;public&#x27; ORDER BY tablename;
+
+version                                                                 | current_database    | current_user | now                             
+------------------------------------------------------------------------+---------------------+--------------+---------------------------------
+PostgreSQL 18.0 on x86_64-windows, compiled by msvc-19.44.35217, 64-bit | restaurant_evidence | restaurant   | 2026-07-17 00:10:21.845295+01:00
+(1 rows)
+
+public_table_count
+------------------
+28                
+(1 rows)
+
+schemaname | tablename                       
+-----------+---------------------------------
+public     | auth_group                      
+public     | auth_group_permissions          
+public     | auth_permission                 
+public     | django_admin_log                
+public     | django_content_type             
+public     | django_migrations               
+public     | django_session                  
+public     | restaurant_address              
+public     | restaurant_auditlog             
+public     | restaurant_cart                 
+public     | restaurant_cartitem             
+public     | restaurant_category             
+public     | restaurant_coupon               
+public     | restaurant_inventory            
+public     | restaurant_menuimage            
+public     | restaurant_menuitem             
+public     | restaurant_notification         
+public     | restaurant_order                
+public     | restaurant_orderitem            
+public     | restaurant_payment              
+public     | restaurant_rating               
+public     | restaurant_restaurant           
+public     | restaurant_review               
+public     | restaurant_salesreport          
+public     | restaurant_user                 
+public     | restaurant_user_groups          
+public     | restaurant_user_user_permissions
+public     | restaurant_userprofile          
+(28 rows)</pre></body></html>

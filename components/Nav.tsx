@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Nav(){return <header className="shell nav"><Link className="brand" href="/"><span className="brand-mark">V</span><span>VELOURA<small>DINING</small></span></Link><nav className="navlinks"><Link href="/menu">Our menu</Link><Link href="/cart">Cart</Link><Link href="/tracking">Track order</Link><Link href="/login">Sign in</Link><Link className="btn gold" href="/register">Reserve your account</Link></nav><span className="mobile-nav">☰</span></header>}

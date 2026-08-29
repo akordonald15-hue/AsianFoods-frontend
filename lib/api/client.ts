@@ -1,0 +1,2 @@
+export {API,ApiError,api} from '../api';
+export async function download(path:string,filename:string){const {API}=await import('../api');const token=localStorage.getItem('access');const response=await fetch(`${API}${path}`,{headers:token?{Authorization:`Bearer ${token}`}:{}});if(!response.ok)throw new Error('The file could not be downloaded.');const blob=await response.blob();const url=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=url;anchor.download=filename;anchor.click();URL.revokeObjectURL(url)}

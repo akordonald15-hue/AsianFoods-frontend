@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><title>EXPLAIN ANALYZE: Paid Order Analytics</title><style>body{margin:0;background:#101713;color:#dbe9df;font:15px/1.55 Consolas,monospace}header{padding:22px 34px;background:#173d2d;color:white}h1{margin:0;font:700 25px Arial}p{margin:5px 0 0;color:#bdcfbf}pre{white-space:pre-wrap;word-break:break-word;padding:30px 34px;margin:0}.ok{color:#e2aa42}</style></head><body><header><h1>EXPLAIN ANALYZE: Paid Order Analytics</h1><p>Genuine local PostgreSQL 18 query output · restaurant_evidence · port 55432</p></header><pre><span class="ok">restaurant_evidence=#</span> EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT) SELECT o.restaurant_id, COUNT(o.id) AS orders, COALESCE(SUM(o.total),0) AS revenue FROM restaurant_order o JOIN restaurant_payment p ON p.order_id=o.id WHERE p.status=&#x27;success&#x27; GROUP BY o.restaurant_id;
+
+version                                                                 | current_database    | current_user | now                             
+------------------------------------------------------------------------+---------------------+--------------+---------------------------------
+PostgreSQL 18.0 on x86_64-windows, compiled by msvc-19.44.35217, 64-bit | restaurant_evidence | restaurant   | 2026-07-17 00:10:21.845295+01:00
+(1 rows)
+
+public_table_count
+------------------
+28                
+(1 rows)
+
+QUERY PLAN                                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------
+HashAggregate  (cost=2.91..2.93 rows=1 width=56) (actual time=0.288..0.292 rows=1.00 loops=1)                                     
+  Group Key: o.restaurant_id                                                                                                      
+  Batches: 1  Memory Usage: 32kB                                                                                                  
+  Buffers: shared hit=2                                                                                                           
+  -&gt;  Hash Join  (cost=1.45..2.76 rows=20 width=37) (actual time=0.178..0.214 rows=20.00 loops=1)                                 
+        Hash Cond: (p.order_id = o.id)                                                                                            
+        Buffers: shared hit=2                                                                                                     
+        -&gt;  Seq Scan on restaurant_payment p  (cost=0.00..1.25 rows=20 width=16) (actual time=0.067..0.082 rows=20.00 loops=1)    
+              Filter: ((status)::text = &#x27;success&#x27;::text)                                                                          
+              Buffers: shared hit=1                                                                                               
+        -&gt;  Hash  (cost=1.20..1.20 rows=20 width=37) (actual time=0.073..0.074 rows=20.00 loops=1)                                
+              Buckets: 1024  Batches: 1  Memory Usage: 10kB                                                                       
+              Buffers: shared hit=1                                                                                               
+              -&gt;  Seq Scan on restaurant_order o  (cost=0.00..1.20 rows=20 width=37) (actual time=0.025..0.039 rows=20.00 loops=1)
+                    Buffers: shared hit=1                                                                                         
+Planning:                                                                                                                         
+  Buffers: shared hit=200                                                                                                         
+Planning Time: 36.245 ms                                                                                                          
+Execution Time: 0.461 ms                                                                                                          
+(19 rows)</pre></body></html>

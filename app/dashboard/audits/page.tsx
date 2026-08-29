@@ -1,0 +1,4 @@
+'use client';
+import {useEffect,useState} from 'react';import {managementApi} from '@/lib/api/management';
+type Audit={id:string;action:string;path:string;method:string;status_code:number;created_at:string};
+export default function Audits(){const [rows,setRows]=useState<Audit[]>([]),[error,setError]=useState('');useEffect(()=>{managementApi.audits().then(x=>setRows(x.results||x)).catch(e=>setError(e.message))},[]);return <><span className="eyebrow">Security evidence</span><h1 className="serif">Audit logs</h1>{error&&<p role="alert">{error}</p>}<div className="panel"><table className="table"><thead><tr><th>Time</th><th>Action</th><th>Method</th><th>Path</th><th>Status</th></tr></thead><tbody>{rows.map(a=><tr key={a.id}><td>{new Date(a.created_at).toLocaleString()}</td><td>{a.action}</td><td>{a.method}</td><td>{a.path}</td><td>{a.status_code}</td></tr>)}</tbody></table></div></>}

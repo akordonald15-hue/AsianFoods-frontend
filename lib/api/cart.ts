@@ -1,0 +1,2 @@
+import {api} from './client';
+export const cartApi={get:()=>api('/cart/'),add:(menu_item:string,quantity=1)=>api('/cart/items/',{method:'POST',body:JSON.stringify({menu_item,quantity})}),update:(menu_item:string,quantity:number)=>api('/cart/items/',{method:'POST',body:JSON.stringify({menu_item,quantity})}),remove:(id:string)=>api(`/cart/items/${id}/`,{method:'DELETE'}),validateCoupon:(code:string)=>api('/coupons/validate/',{method:'POST',body:JSON.stringify({code})})};

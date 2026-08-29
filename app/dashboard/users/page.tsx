@@ -1,0 +1,4 @@
+'use client';
+import {useEffect,useState} from 'react';import {managementApi} from '@/lib/api/management';
+type User={id:string;email:string;first_name:string;last_name:string;role:string;is_active:boolean};
+export default function Users(){const [rows,setRows]=useState<User[]>([]),[error,setError]=useState('');useEffect(()=>{managementApi.users().then(x=>setRows(x.results||x)).catch(e=>setError(e.message))},[]);return <><span className="eyebrow">Platform administration</span><h1 className="serif">User management</h1>{error&&<p role="alert">{error}</p>}<div className="panel"><table className="table"><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody>{rows.map(u=><tr key={u.id}><td>{u.first_name} {u.last_name}</td><td>{u.email}</td><td>{u.role}</td><td>{u.is_active?'Active':'Inactive'}</td></tr>)}</tbody></table></div></>}

@@ -1,0 +1,2 @@
+import {api,download} from './client';
+export const ordersApi={list:()=>api('/orders/'),detail:(id:string)=>api(`/orders/${id}/`),checkout:(body:unknown)=>api('/orders/checkout/',{method:'POST',body:JSON.stringify(body)}),transition:(id:string,status:string,reason='')=>api(`/orders/${id}/transition/`,{method:'POST',body:JSON.stringify({status,reason})}),invoice:(id:string)=>download(`/orders/${id}/invoice/`,`invoice-${id}.pdf`)};

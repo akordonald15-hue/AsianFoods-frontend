@@ -1,0 +1,2 @@
+import {test,expect} from '@playwright/test'; import path from 'path';
+for(const slug of ['tables','indexes','query-plan'])test(`postgresql ${slug} evidence`,async({page})=>{await page.goto(`/postgresql-${slug}.html`);await expect(page.getByText('Genuine local PostgreSQL 18 query output')).toBeVisible();await page.screenshot({path:path.resolve('../screenshots',`database-${slug}.png`),fullPage:true})});
